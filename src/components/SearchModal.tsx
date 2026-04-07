@@ -53,7 +53,10 @@ export function SearchModal({
         selectedIndex >= 0 &&
         selectedIndex < results.length
       ) {
-        onSelectResult(results[selectedIndex]);
+        const selectedResult = results[selectedIndex];
+        if (selectedResult) {
+          onSelectResult(selectedResult);
+        }
       }
     }
   };

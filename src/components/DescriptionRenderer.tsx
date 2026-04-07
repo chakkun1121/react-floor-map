@@ -1,6 +1,6 @@
 import React from "react";
 import Markdown from "react-markdown";
-import { Description } from "../lib/react-floor-map/types/map";
+import { Description } from "../types/map";
 
 interface Props {
   description?: Description;

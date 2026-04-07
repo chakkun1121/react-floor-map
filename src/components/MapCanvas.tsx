@@ -43,6 +43,7 @@ export function MapCanvas({
       ctx.drawImage(image, 0, 0);
 
       areas.forEach(spot => {
+        if (typeof spot.x !== "number" || typeof spot.y !== "number") return;
         const spotX = spot.x * image.width;
         const spotY = spot.y * image.height;
         const isSelected = selectedArea?.id === spot.id;

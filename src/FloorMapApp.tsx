@@ -53,7 +53,7 @@ export function FloorMapApp({ data }: FloorMapAppProps) {
     for (const a of data.areas) {
       if (a.type === "building" && a.floors) {
         for (const f of a.floors) {
-          const space = f.spaces.find(s => s.id === id);
+          const space = f.spaces?.find(s => s.id === id);
           if (space) {
             focusOnArea(a, f.id);
             setActiveRoomId(space.id);
@@ -98,14 +98,14 @@ export function FloorMapApp({ data }: FloorMapAppProps) {
       result.area.floors &&
       result.area.floors.length > 0
     ) {
-      floorId = result.area.defaultFloorId || result.area.floors[0].id;
+      floorId = result.area.defaultFloorId || result.area.floors[0]?.id;
     }
 
     if (result.space) {
       spaceId = result.space.id;
     }
 
-    focusOnArea(result.area, floorId);
+    focusOnArea(result.area, floorId || null);
     setActiveRoomId(spaceId);
     setShowSearch(false);
   };

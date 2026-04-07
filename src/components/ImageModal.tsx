@@ -75,14 +75,14 @@ export function ImageModal({ images, initialIndex, onClose }: ImageModalProps) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.2 }}
-            src={currentImage.url}
-            alt={currentImage.alt}
+            src={currentImage?.url}
+            alt={currentImage?.alt}
             className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
             referrerPolicy="no-referrer"
           />
         </AnimatePresence>
 
-        {currentImage.alt && (
+        {currentImage?.alt && (
           <div className="mt-4 text-white/80 text-sm font-medium text-center max-w-2xl">
             {currentImage.alt}
             {images.length > 1 && (

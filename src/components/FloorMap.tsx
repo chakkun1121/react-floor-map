@@ -368,7 +368,7 @@ export function FloorMap({
           } else if (verticalLinks) {
             const link = verticalLinks.find(l => l.id === targetId);
             if (link) {
-              const oldIndex = link.floors.indexOf(oldFloorId);
+              const oldIndex = link.floors.indexOf(oldFloorId || "");
               const newIndex = link.floors.indexOf(floor.id);
               if (oldIndex !== -1 && newIndex !== -1) {
                 isGoingUp = newIndex > oldIndex;
@@ -494,8 +494,11 @@ export function FloorMap({
             if (currentIndex !== -1) {
               const nextIndex = isUp ? currentIndex + 1 : currentIndex - 1;
               if (nextIndex >= 0 && nextIndex < link.floors.length) {
-                onMoveFloor(link.floors[nextIndex]);
-                return;
+                const nextFloorId = link.floors[nextIndex];
+                if (nextFloorId !== undefined) {
+                  onMoveFloor(nextFloorId);
+                  return;
+                }
               }
             }
           }

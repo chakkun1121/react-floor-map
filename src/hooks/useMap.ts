@@ -186,6 +186,8 @@ export function useMap(
 
       const hovered =
         areas.find(spot => {
+          if (typeof spot.x !== "number" || typeof spot.y !== "number")
+            return false;
           const spotX = spot.x * image.width;
           const spotY = spot.y * image.height;
 
@@ -260,17 +262,22 @@ export function useMap(
       const pts = Array.from(pointers.current.values());
       const prevPts = Array.from(prevPointers.values());
 
-      if (prevPts.length === 2) {
-        const distNow = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (pts.length === 2 && prevPts.length === 2) {
+        const pt0 = pts[0]!;
+        const pt1 = pts[1]!;
+        const prevPt0 = prevPts[0]!;
+        const prevPt1 = prevPts[1]!;
+
+        const distNow = Math.hypot(pt0.x - pt1.x, pt0.y - pt1.y);
         const distPrev = Math.hypot(
-          prevPts[0].x - prevPts[1].x,
-          prevPts[0].y - prevPts[1].y,
+          prevPt0.x - prevPt1.x,
+          prevPt0.y - prevPt1.y,
         );
 
         const scaleChange = distNow / distPrev;
 
-        const centerX = (pts[0].x + pts[1].x) / 2;
-        const centerY = (pts[0].y + pts[1].y) / 2;
+        const centerX = (pt0.x + pt1.x) / 2;
+        const centerY = (pt0.y + pt1.y) / 2;
 
         const rect = canvas.getBoundingClientRect();
         const mouseX = centerX - rect.left;
@@ -328,6 +335,8 @@ export function useMap(
 
           clickedArea =
             areas.find(spot => {
+              if (typeof spot.x !== "number" || typeof spot.y !== "number")
+                return false;
               const spotX = spot.x * image.width;
               const spotY = spot.y * image.height;
 
@@ -509,6 +518,10 @@ export function useMap(
             parent.clientWidth / image.width,
             parent.clientHeight / image.height,
           ) * 1.5;
+
+        if (typeof area.x !== "number" || typeof area.y !== "number") {
+          return;
+        }
 
         const spotX = area.x * image.width;
         const spotY = area.y * image.height;

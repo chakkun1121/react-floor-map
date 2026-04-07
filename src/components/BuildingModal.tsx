@@ -50,7 +50,7 @@ export function BuildingModal({
   useEffect(() => {
     if (initialRoomId && building.floors) {
       for (const floor of building.floors) {
-        const space = floor.spaces.find(r => r.id === initialRoomId);
+        const space = floor.spaces?.find(r => r.id === initialRoomId);
         if (space) {
           if (space.type === "toilet") {
             setViewMode("map");
