@@ -6,3 +6,6 @@ export * from "./components/BuildingModal";
 export * from "./components/FacilityModal";
 export * from "./components/ToiletListModal";
 export * from "./components/SearchModal";
+
+// ユーティリティ関数のエクスポート
+export * from "./utils/seoStaticInjector";

@@ -8,15 +8,23 @@ export default defineConfig({
   build: {
     copyPublicDir: false,
     lib: {
-      entry: resolve(__dirname, "src/index.tsx"),
-      name: "ReactFloorMap",
-      formats: ["es", "umd"],
-      fileName: format =>
-        `react-floor-map.${format === "es" ? "js" : "umd.cjs"}`,
+      entry: {
+        index: resolve(__dirname, "src/index.tsx"),
+        seo: resolve(__dirname, "src/utils/seoStaticInjector.ts"),
+      },
+      formats: ["es", "cjs"],
     },
     rollupOptions: {
       // Reactなどはバンドルに含めず、利用側のプロジェクトのReactを使わせる（重要）
-      external: ["react", "react-dom", "react/jsx-runtime"],
+      external: [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "lucide-react",
+        "motion/react",
+        "react-markdown",
+      ],
+
       output: {
         globals: {
           react: "React",

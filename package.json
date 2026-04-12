@@ -1,16 +1,22 @@
 {
-  "name": "react-floor-map",
-  "version": "0.1.0",
+  "name": "@chakkun1121/react-floor-map",
+  "version": "1.0.0",
+  "author": "chakkun1121",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/react-floor-map.umd.cjs",
-  "module": "./dist/react-floor-map.js",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/react-floor-map.js",
-      "require": "./dist/react-floor-map.umd.cjs",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
+    },
+    "./seo": {
+      "import": "./dist/seo.js",
+      "require": "./dist/seo.cjs",
+      "types": "./dist/utils/seoStaticInjector.d.ts"
     }
   },
   "files": [
