@@ -1,10 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import dts from "vite-plugin-dts";
 import { resolve } from "path";
 
 export default defineConfig({
-  plugins: [react(), dts({ include: ["src"] })],
+  plugins: [react(), tailwindcss(), dts({ include: ["src"] })],
   build: {
     copyPublicDir: false,
     lib: {
@@ -24,8 +25,11 @@ export default defineConfig({
         "motion/react",
         "react-markdown",
       ],
-
       output: {
+        assetFileNames: assetInfo => {
+          if (assetInfo.name === "index.css") return "style.css";
+          return assetInfo.names?.[0] || "asset";
+        },
         globals: {
           react: "React",
           "react-dom": "ReactDOM",

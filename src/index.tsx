@@ -1,3 +1,5 @@
+import "./index.css";
+
 export * from "./FloorMapApp";
 export * from "./types/map";
 
