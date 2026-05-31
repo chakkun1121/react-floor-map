@@ -47,45 +47,66 @@ export function useMap(
   const initialPointerPosition = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    const updateCanvasSize = () => {
-      const canvas = canvasRef.current;
-      if (canvas && canvas.parentElement) {
-        const parent = canvas.parentElement;
-        if (canvas instanceof HTMLCanvasElement) {
-          canvas.width = parent.clientWidth;
-          canvas.height = parent.clientHeight;
-        }
+    const canvas = canvasRef.current;
+    const parent = canvas?.parentElement;
+    if (!canvas || !parent) return;
 
-        if (image && autoResetTransform) {
-          setTransform(prev => {
-            if (prev.scale === 1 && prev.x === 0 && prev.y === 0) {
-              return calculateInitialTransform(
-                parent.clientWidth,
-                parent.clientHeight,
-                image.width,
-                image.height,
-              );
-            }
-            return clampTransform(
-              prev.x,
-              prev.y,
-              prev.scale,
-              parent.clientWidth,
-              parent.clientHeight,
+    const updateCanvasSize = (entries?: ResizeObserverEntry[]) => {
+      let width = parent.clientWidth;
+      let height = parent.clientHeight;
+
+      if (entries && entries.length > 0) {
+        // contentRectはpadding等を含まないため念の為clientWidth/Heightをベースにしてもよいが、
+        // 100%確保しているコンテナならどちらでもOK。
+        width = parent.clientWidth;
+        height = parent.clientHeight;
+      }
+
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas instanceof HTMLCanvasElement) {
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
+      }
+
+      if (image && autoResetTransform) {
+        setTransform(prev => {
+          if (prev.scale === 1 && prev.x === 0 && prev.y === 0) {
+            return calculateInitialTransform(
+              width,
+              height,
               image.width,
               image.height,
             );
-          });
-        }
+          }
+          return clampTransform(
+            prev.x,
+            prev.y,
+            prev.scale,
+            width,
+            height,
+            image.width,
+            image.height,
+          );
+        });
       }
     };
 
-    window.addEventListener("resize", updateCanvasSize);
+    const resizeObserver = new ResizeObserver(updateCanvasSize);
+    resizeObserver.observe(parent);
+
     if (image) {
       updateCanvasSize();
     }
 
-    return () => window.removeEventListener("resize", updateCanvasSize);
+    // デバイスのピクセル比変更（ズーム時など）に対応するため、一応windowのresizeも見ておくのも手だが、
+    // ResizeObserverだけでも要素サイズ変更は捕捉できる。
+    // アドレスバー非表示・表示によるvh変更は親要素のResizeObserverで捕捉される。
+
+    return () => {
+      resizeObserver.disconnect();
+    };
   }, [image, canvasRef, autoResetTransform]);
 
   const lastImageDimensions = useRef<{ width: number; height: number } | null>(

@@ -33,10 +33,12 @@ export function MapCanvas({
     let animationFrameId: number;
 
     const render = () => {
+      const dpr = window.devicePixelRatio || 1;
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.save();
+      ctx.scale(dpr, dpr);
       ctx.translate(transform.x, transform.y);
       ctx.scale(transform.scale, transform.scale);
 
